@@ -11,3 +11,8 @@ updates:
     directory: "/chipseq"
     schedule:
       interval: "weekly"
+
+  - package-ecosystem: "docker"
+    directory: "/rnaseq"
+    schedule:
+      interval: "weekly"
