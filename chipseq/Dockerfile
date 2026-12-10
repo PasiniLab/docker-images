@@ -1,4 +1,4 @@
-FROM mambaorg/micromamba:1.5.8-jammy
+FROM mambaorg/micromamba:1.5.10-jammy
 
 # Install everything into the micromamba "base" env: /opt/conda/bin is already
 # on PATH, so tools work with `singularity exec` without any activation step.
