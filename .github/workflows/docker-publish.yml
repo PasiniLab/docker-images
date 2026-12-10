@@ -3,16 +3,37 @@ name: Docker
 on:
   push:
     branches: [ main ]
-    tags: [ 'v*.*.*' ]
+    # One release per image: tag as <image>-v<version>, e.g. chipseq-v1.0.1, rnaseq-v1.0.0
+    tags: [ '*-v*.*.*' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:        # manual "Run workflow" button
 
 env:
   REGISTRY: ghcr.io
+  # every folder that contains a Dockerfile
+  ALL_IMAGES: '["chipseq", "rnaseq"]'
 
 jobs:
+  # Decide which images to build:
+  #  - tag "chipseq-v1.2.3"  -> only chipseq
+  #  - anything else         -> all images
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      images: ${{ steps.pick.outputs.images }}
+    steps:
+      - id: pick
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            name="${GITHUB_REF_NAME%%-v*}"
+            echo "images=[\"$name\"]" >> "$GITHUB_OUTPUT"
+          else
+            echo "images=$ALL_IMAGES" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: setup
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -21,12 +42,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # one entry per folder that contains a Dockerfile
-        image: [ chipseq, rnaseq ]
+        image: ${{ fromJSON(needs.setup.outputs.images) }}
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       # Big conda/R images can exceed the runner's default free disk space
       - name: Free disk space
@@ -35,30 +55,31 @@ jobs:
           df -h /
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@v3
 
       - name: Log into registry ${{ env.REGISTRY }}
         if: github.event_name != 'pull_request'
-        uses: docker/login-action@v4
+        uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       # Image name: ghcr.io/<owner>/<repo>/<folder>, lowercased by metadata-action
+      # Tag "chipseq-v1.2.3" -> image tag "1.2.3"
       - name: Extract Docker metadata
         id: meta
-        uses: docker/metadata-action@v6
+        uses: docker/metadata-action@v5
         with:
           images: ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.image }}
           tags: |
             type=ref,event=branch
             type=ref,event=pr
-            type=semver,pattern={{version}}
+            type=match,pattern=${{ matrix.image }}-v(\d+\.\d+\.\d+),group=1
             type=sha,format=short
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@v6
         with:
           context: ./${{ matrix.image }}
           push: ${{ github.event_name != 'pull_request' }}
