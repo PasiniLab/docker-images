@@ -1,4 +1,4 @@
-FROM mambaorg/micromamba:1.5.8-lunar
+FROM mambaorg/micromamba:1.5.9-lunar
 
 WORKDIR /app
 
