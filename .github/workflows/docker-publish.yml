@@ -69,7 +69,7 @@ jobs:
       # Tag "chipseq-v1.2.3" -> image tag "1.2.3"
       - name: Extract Docker metadata
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ github.repository }}/${{ matrix.image }}
           tags: |
