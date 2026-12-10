@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         # one entry per folder that contains a Dockerfile
-        image: [ chipseq ]
+        image: [ chipseq, rnaseq ]
 
     steps:
       - name: Checkout repository
