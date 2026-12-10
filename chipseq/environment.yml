@@ -1,0 +1,48 @@
+name: base
+channels:
+  - conda-forge
+  - bioconda
+  # no "defaults": it clashes with conda-forge and is covered by Anaconda's ToS
+
+dependencies:
+  # --- Runtime ---
+  - python=3.9
+  - openjdk=17
+  - procps-ng          # Nextflow needs `ps` inside the container for task metrics
+
+  # --- Core tools ---
+  - macs2=2.2.7.1
+  - samtools=1.17
+  - bedtools
+  - bowtie
+  - bowtie2
+  - preseq
+  - deeptools
+  - multiqc
+  - samblaster
+  - wiggletools
+  - pysam
+  - bedops
+  - ucsc-bedgraphtobigwig
+  - fastqc
+  - picard
+  - gawk
+  - fastp
+  - seqtk
+
+  # --- R base ---
+  - r-base=4.3
+  - r-data.table
+  - r-ggplot2
+  - r-rcolorbrewer
+  - r-devtools
+  - r-spp
+
+  # --- Bioconductor packages (conda names are all lowercase) ---
+  - bioconductor-chipseeker
+  - bioconductor-org.mm.eg.db
+  - bioconductor-org.hs.eg.db
+  - bioconductor-txdb.mmusculus.ucsc.mm9.knowngene
+  - bioconductor-txdb.mmusculus.ucsc.mm10.knowngene
+  - bioconductor-txdb.hsapiens.ucsc.hg19.knowngene
+  - bioconductor-txdb.hsapiens.ucsc.hg38.knowngene
