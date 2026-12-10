@@ -7,6 +7,7 @@ Each folder contains one image (`Dockerfile` + `environment.yml`):
 | Folder      | Image                                        | Used by           |
 |-------------|----------------------------------------------|-------------------|
 | `chipseq/`  | `ghcr.io/pasinilab/docker-images/chipseq`    | ChIPseq_Nextflow  |
+| `rnaseq/`   | `ghcr.io/pasinilab/docker-images/rnaseq`     | RNAseq_Nextflow   |
  
 A GitHub Action builds every image on each push to `main` and publishes it to the GitHub Container Registry.
 
