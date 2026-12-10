@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # keep the GitHub Actions versions in the workflow up to date
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  # keep the micromamba base image up to date (one entry per image folder)
+  - package-ecosystem: "docker"
+    directory: "/chipseq"
+    schedule:
+      interval: "weekly"
